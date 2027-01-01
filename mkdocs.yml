@@ -6,40 +6,74 @@ repo_url: https://github.com/hiyocord/docs.hiyocord.org
 edit_uri: edit/master/docs/
 
 nav:
-  - ホーム: index.ja.md
-  - はじめに: get-started/index.ja.md
-  - 全体構成: architecture/index.ja.md
+  - ホーム: index.md
+  - はじめに: get-started/index.md
+  - 全体構成: architecture/index.md
   - Hiyocordを使う:
-    - サービスの追加と設定: operations/index.ja.md
-    - アップデートと復旧: operations/updates.ja.md
-    - 独自ドメイン: operations/domains.ja.md
+    - サービスの追加と設定: operations/index.md
+    - アップデートと復旧: operations/updates.md
+    - 独自ドメイン: operations/domains.md
   - サービスを開発する:
-    - はじめてのコマンド: developers/service-developer/getting-started/index.ja.md
-    - サービスの実装と配布: developers/service-developer/service-workers/index.ja.md
+    - はじめてのコマンド: developers/service-developer/getting-started/index.md
+    - サービスの実装と配布: developers/service-developer/service-workers/index.md
     - Hiyocord Nexus:
-      - 概要: developers/service-developer/nexus/index.ja.md
-      - 認証システム: developers/service-developer/nexus/authentication.ja.md
+      - 概要: developers/service-developer/nexus/index.md
+      - 認証システム: developers/service-developer/nexus/authentication.md
     - Hiyocord Packages:
-      - 概要: developers/service-developer/packages/index.ja.md
-      - '@hiyocord/tsconfig': developers/service-developer/packages/tsconfig.ja.md
-      - '@hiyocord/wrangler-configurer': developers/service-developer/packages/wrangler-configurer.ja.md
-      - '@hiyocord/discord-rest-api': developers/service-developer/packages/discord-rest-api.ja.md
-      - '@hiyocord/github-rest-api': developers/service-developer/packages/github-rest-api.ja.md
-      - '@hiyocord/discord-interaction-client': developers/service-developer/packages/discord-interaction-client.ja.md
+      - 概要: developers/service-developer/packages/index.md
+      - '@hiyocord/tsconfig': developers/service-developer/packages/tsconfig.md
+      - '@hiyocord/wrangler-configurer': developers/service-developer/packages/wrangler-configurer.md
+      - '@hiyocord/discord-rest-api': developers/service-developer/packages/discord-rest-api.md
+      - '@hiyocord/github-rest-api': developers/service-developer/packages/github-rest-api.md
+      - '@hiyocord/discord-interaction-client': developers/service-developer/packages/discord-interaction-client.md
   - コントリビュートする:
-    - 開発に参加する: developers/contributor/index.ja.md
-    - リリースと手動デプロイ: developers/contributor/release.ja.md
+    - 開発に参加する: developers/contributor/index.md
+    - リリースと手動デプロイ: developers/contributor/release.md
 
 plugins:
   - search:
       lang: ja
   - i18n:
-      reconfigure_material: false
+      fallback_to_default: false
       languages:
         - locale: ja
-          name: Japanese
+          name: 日本語
           default: true
           build: true
+        - locale: en
+          name: English
+          build: true
+          site_description: Build and run a Discord bot with independent services on Cloudflare Workers.
+          nav_translations:
+            ホーム: Home
+            はじめに: Get started
+            全体構成: Architecture
+            Hiyocordを使う: Use Hiyocord
+            サービスの追加と設定: Add and configure services
+            アップデートと復旧: Updates and recovery
+            独自ドメイン: Custom domains
+            サービスを開発する: Build a service
+            はじめてのコマンド: Your first command
+            サービスの実装と配布: Implement and publish a service
+            概要: Overview
+            認証システム: Request authentication
+            コントリビュートする: Contribute
+            開発に参加する: Contribute to Hiyocord
+            リリースと手動デプロイ: Releases and manual deployment
+          theme:
+            palette:
+              - scheme: default
+                primary: indigo
+                accent: indigo
+                toggle:
+                  icon: material/brightness-7
+                  name: Switch to dark mode
+              - scheme: slate
+                primary: indigo
+                accent: indigo
+                toggle:
+                  icon: material/brightness-4
+                  name: Switch to light mode
 
 theme:
   name: material
@@ -63,7 +97,6 @@ theme:
   features:
     - navigation.tabs
     - navigation.top
-    - navigation.instant
     - navigation.path
     - navigation.indexes
     - navigation.sections

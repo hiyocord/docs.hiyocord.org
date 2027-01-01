@@ -2,6 +2,8 @@
 
 変更したい機能に応じてリポジトリを選びます。独自のBot機能を配布する場合は[サービスの作成](../service-developer/getting-started/index.ja.md)を参照してください。
 
+どのリポジトリを変更するか迷ったら、[コンポーネントごとの役割](../../architecture/index.ja.md#code)を確認してください。
+
 ## 始める前に
 
 [ドキュメントだけを編集する場合](#docs)は、Node.jsやCloudflareのセットアップを省略できます。コードを変更する場合はGit、Node.js、npmを用意し、変更するリポジトリのREADMEとCI設定で対応バージョンを確認します。

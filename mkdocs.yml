@@ -8,6 +8,7 @@ edit_uri: edit/master/docs/
 nav:
   - ホーム: index.ja.md
   - はじめに: get-started/index.ja.md
+  - 全体構成: architecture/index.ja.md
   - Hiyocordを使う:
     - サービスの追加と設定: operations/index.ja.md
     - アップデートと復旧: operations/updates.ja.md
@@ -39,6 +40,9 @@ plugins:
           name: Japanese
           default: true
           build: true
+
+extra_css:
+  - stylesheets/architecture.css
 
 theme:
   name: material

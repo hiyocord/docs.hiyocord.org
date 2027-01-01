@@ -1,8 +1,10 @@
 # Hiyocord ドキュメント
 
-Hiyocordでは、1つのDiscord Botに複数のサービスを追加できます。Botとサービスは自分のCloudflareアカウントで動きます。
+Hiyocordでは、1つのDiscord Botに複数のサービスを追加できます。自分のCloudflareアカウントでは、**Nexus** がDiscordからの操作を受け取り、コマンドごとに担当の **サービス** に転送します。各サービスは独立したWorkerとして動き、**アップデーター** が個別にデプロイ・更新します。
 
 [はじめに — Discordで最初のコマンドを試す](get-started/index.ja.md){ .md-button .md-button--primary }
+
+[図で見るマイクロサービスの全体構成](architecture/index.ja.md){ .md-button }
 
 初めての方は[必要なアカウントと権限](get-started/index.ja.md#requirements)を確認してください。途中で困ったときは、[症状別の確認方法](get-started/index.ja.md#troubleshooting)から該当する手順に戻れます。
 

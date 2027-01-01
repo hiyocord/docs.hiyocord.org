@@ -4,6 +4,8 @@
 
 すでにHiyocordの管理画面（Nexus）にログインできる場合は、[サービスの追加](../operations/index.ja.md#add)に進んでください。
 
+セットアップ後は、NexusがDiscordの操作を受け取り、追加したサービスが応答します。Cloudflareに作成されるWorkerは[全体構成とWorker名の一覧](../architecture/index.ja.md#workers)で確認できます。
+
 ## 始める前に {: #requirements }
 
 | 用意するもの | 確認すること |

@@ -1,0 +1,49 @@
+name: Check translations
+
+on:
+  pull_request:
+    paths:
+      - 'docs/**/*.md'
+      - 'mkdocs.yml'
+      - '.github/workflows/translations.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  translations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check page pairs and flag source-only changes
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import subprocess
+          from pathlib import Path
+
+          changes = subprocess.check_output([
+              "git", "diff", "--name-only", "-z",
+              f"{os.environ['BASE']}...{os.environ['HEAD_SHA']}", "--", "docs",
+          ]).decode().split("\0")
+          missing = []
+          for page in Path("docs").rglob("*.md"):
+              if page.stem.endswith(".ja"):
+                  other = page.with_suffix("").with_suffix(".en.md")
+              elif page.stem.endswith(".en"):
+                  other = page.with_suffix("").with_suffix(".ja.md")
+              else:
+                  continue
+              if not other.exists():
+                  missing.append(str(other))
+              elif page.stem.endswith(".ja") and str(page) in changes and str(other) not in changes:
+                  print(f"::warning::Review the English translation of {page}")
+          if missing:
+              raise SystemExit("Missing translations: " + ", ".join(sorted(missing)))
+          PY

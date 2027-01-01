@@ -6,20 +6,24 @@ Discordから見ると、Hiyocordは1つのBotです。Cloudflareでは、**Bot�
 
 ## コマンドが届いてから応答するまで {: #runtime }
 
-<figure class="hiyo-map" role="img" aria-label="DiscordからNexusに届いたコマンドは、天気予報か投票のどちらか一方に転送され、応答はNexus経由でDiscordに戻ります。">
-  <div class="hiyo-node"><strong>Discord</strong>1つのBot</div>
-  <div class="hiyo-edge">↓ コマンド　 ↑ 応答</div>
-  <div class="hiyo-account">
-    <div class="hiyo-label">自分のCloudflareアカウント</div>
-    <div class="hiyo-node hiyo-main"><strong>Nexus</strong>署名を検証し、転送先を選ぶ</div>
-    <div class="hiyo-pair">
-      <div><div class="hiyo-edge">↓ /weather　↑</div><div class="hiyo-node"><strong>天気予報サービス</strong>予報を取得する</div></div>
-      <div><div class="hiyo-edge">↓ /poll　↑</div><div class="hiyo-node"><strong>投票サービス</strong>投票を作成する</div></div>
-    </div>
-  </div>
-</figure>
+```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 22, "rankSpacing": 44, "padding": 8, "diagramPadding": 4}}}%%
+flowchart TD
+    accTitle: Discordコマンドの転送と応答
+    accDescr: Nexusがコマンドを担当するサービスに転送し、応答をDiscordに返します。
+    D["Discord Bot"]
+    N["Nexus"]
+    W["天気予報サービス"]
+    P["投票サービス"]
+    N -->|/weather| W
+    N -->|/poll| P
+    W -.->|応答| N
+    P -.->|応答| N
+    D -->|コマンド| N
+    N -.->|応答| D
+```
 
-図の2つのサービスは説明用の例です。`/weather` を実行すると、次の順序で処理が進みます。
+Nexusと各サービスは自分のCloudflareアカウントで動きます。実線はコマンド、点線は応答を示します。図の2つのサービスは説明用の例です。`/weather` を実行すると、次の順序で処理が進みます。
 
 1. **Discord** がNexusの `/interactions` にコマンドを送ります。ボタンやモーダルの操作も同じ入口に届きます。
 2. **Nexus** がDiscordの署名を検証します。登録情報（マニフェスト）から `/weather` を担当するサービスを探し、有効になっていることを確認します。
@@ -38,20 +42,24 @@ BotトークンはNexusが保持します。各サービスには署名用の鍵
 
 初回は[インストーラー](https://setup.hiyocord.org/)を開きます。セットアップが終わったら、サービスの追加や設定には自分のNexusの管理画面を使います。
 
-<figure class="hiyo-map" role="img" aria-label="インストーラーが初期環境を作成します。利用者のアカウント内ではローダーがアップデーターを更新し、アップデーターがGitHub ReleasesからNexusと各サービスを取得してデプロイします。">
-  <div class="hiyo-node"><strong>インストーラー</strong>setup.hiyocord.org</div>
-  <div class="hiyo-edge">↓ 初期環境を作成・復旧</div>
-  <div class="hiyo-account">
-    <div class="hiyo-label">自分のCloudflareアカウント</div>
-    <div class="hiyo-node"><strong>アップデーターローダー</strong></div>
-    <div class="hiyo-edge">↓ アップデーターを更新</div>
-    <div class="hiyo-node hiyo-main"><strong>アップデーター</strong>GitHub Releasesから配布物を取得</div>
-    <div class="hiyo-pair">
-      <div><div class="hiyo-edge">↓ 初回・更新</div><div class="hiyo-node"><strong>Nexus</strong></div></div>
-      <div><div class="hiyo-edge">↓ 追加・更新</div><div class="hiyo-node"><strong>各サービス</strong></div></div>
-    </div>
-  </div>
-</figure>
+```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 22, "rankSpacing": 44, "padding": 8, "diagramPadding": 4}}}%%
+flowchart TD
+    accTitle: セットアップと自動更新の役割分担
+    accDescr: インストーラーが環境を作り、ローダーがアップデーターを更新します。アップデーターは配布物を取得し、Nexusと各サービスをデプロイします。
+    I["インストーラー"]
+    subgraph CF["自分のCloudflareアカウント"]
+        direction TB
+        L["アップデーターローダー"]
+        U["アップデーター<br/>GitHub Releasesから取得"]
+        N["Nexus"]
+        S["各サービス"]
+        L -->|更新| U
+        U -->|初回・更新| N
+        U -->|追加・更新| S
+    end
+    I -->|初期構築・復旧| CF
+```
 
 ### 初回セットアップ
 
